@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cyber Security Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🛡 AI Cyber Security</div>
+
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="#upload">Upload</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#reports">Reports</a></li>
+    </ul>
+
+    <div class="status">
+        🟢 System Online
+    </div>
+</nav>
+
+<section id="upload" class="hero">
+
+    <div class="hero-content">
+
+        <h1>🛡 AI-Based Real-Time Cyber Threat Detection System</h1>
+
+        <p>
+            Protect your network using Artificial Intelligence and Machine Learning.
+            Upload your network traffic CSV file to detect cyber threats instantly.
+        </p>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+
+            <h2>Upload Network Traffic CSV</h2>
+
+            <input type="file" name="file" accept=".csv" required>
+
+            <br><br>
+
+            <button type="submit">
+                🚀 Analyze Network Traffic
+            </button>
+
+        </form>
+        <br>
+        <a href="/download_report">
+            <button type="button">Download PDF Report</button>
+        </a>
+        {% if total > 0 %}
+
+<div class="result-card">
+
+    {% if status == "SAFE" %}
+
+        <h2>🟢 AI ANALYSIS RESULT</h2>
+
+        <h3 style="color:#00ff99;">STATUS : SAFE</h3>
+
+        <p>No cyber attacks detected.</p>
+
+    {% elif status == "LOW RISK" %}
+
+<h2>🟡 AI ANALYSIS RESULT</h2>
+
+<h3 style="color:orange;">STATUS : LOW RISK</h3>
+
+<p>Very few suspicious records were detected.</p>
+
+{% else %}
+
+<h2>🚨 AI ANALYSIS RESULT</h2>
+
+<h3 style="color:red;">STATUS : THREAT DETECTED</h3>
+
+<p>Cyber threats were found in the uploaded network traffic.</p>
+
+{% endif %}
+    <hr>
+
+    <p><b>Total Records:</b> {{ total }}</p>
+    <p><b>Threat Records:</b> {{ threats }}</p>
+    <p><b>Safe Records:</b> {{ safe }}</p>
+
+</div>
+
+{% endif %}
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+        <h3>🤖 AI Model</h3>
+        <p>Random Forest</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🎯 Accuracy</h3>
+        <p>99.85%</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>⚡ Detection</h3>
+        <p>Real-Time</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🔒 Security</h3>
+        <p>Active Protection</p>
+    </div>
+
+</section>
+
+<section id ="dashboard" class="live-dashboard">
+
+    <div class="live-card">
+    <h3>🚨 Threats Detected</h3>
+    <h2 id="liveThreats">{{ threats }}</h2>
+</div>
+    <div class="live-card">
+    <h3>📄 Total Records</h3>
+    <h2 id="liveTotal">{{ total }}</h2>
+</div>
+
+    <div class="live-card">
+    <h3>🟢 Safe Traffic</h3>
+    <h2 id="liveSafe">{{ safe }}</h2>
+</div>
+    <div class="live-card">
+        <h3>🔴 Risk Level</h3>
+        <h2 id="liveRisk">Low</h2>
+    </div>
+
+</section>
+<section class="analysis-section">
+
+    <div class="analysis-card">
+
+        <h2>🚨 Attack Type Summary</h2>
+
+        {% if attack_summary %}
+
+        <table>
+
+            <tr>
+                <th>Attack Type</th>
+                <th>Count</th>
+            </tr>
+
+            {% for attack, count in attack_summary.items() %}
+
+            <tr>
+                <td>{{ attack }}</td>
+                <td>{{ count }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p style="text-align:center;color:lightgreen;">
+            ✅ No attacks detected.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+<section class="analysis-section">
+
+    <div class="analysis-card">
+
+        <h2>📊 Threat Analysis</h2>
+
+        <canvas id="threatChart"></canvas>
+
+    </div>
+<div class="analysis-card">
+
+    <h2>🥧 Attack Distribution</h2>
+
+    <canvas id="pieChart"></canvas>
+
+</div>
+</section>
+<section id ="reports"class="logs-section">
+
+    <div class="analysis-card">
+
+        <h2>📋 Recent Detection Logs</h2>
+
+        <table>
+            <tr>
+                <th>Time</th>
+                <th>Attack</th>
+                <th>Status</th>
+            </tr>
+
+            <tbody id="liveLogs">
+
+{% for log in logs %}
+
+<tr>
+    <td>{{ log.record }}</td>
+    <td>{{ log.attack }}</td>
+    <td>{{ log.status }}</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+        </table>
+
+    </div>
+
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
